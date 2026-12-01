@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budi Santoso - Wikipedia</title>
+    <style>
+        /* Reset & Base Wikipedia Typography */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Lato, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #202122;
+            background-color: #f6f6f6;
+        }
+        a {
+            color: #3366cc;
+            text-decoration: none;
+            background: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        a:visited {
+            color: #795cb2;
+        }
+
+        /* Top Wikipedia Header */
+        .mw-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #a2a9b1;
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .mw-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none !important;
+            color: #000;
+        }
+        .mw-logo-globe {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #d8d8d8 60%, #999 100%);
+            border: 1px solid #a2a9b1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-weight: bold;
+            font-size: 20px;
+            color: #202122;
+            box-shadow: inset -2px -2px 5px rgba(0,0,0,0.15);
+        }
+        .mw-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .mw-logo-title {
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-size: 20px;
+            letter-spacing: 0.05em;
+            line-height: 1.1;
+            font-weight: normal;
+        }
+        .mw-logo-subtitle {
+            font-size: 11px;
+            color: #54595d;
+        }
+
+        /* Search Bar */
+        .mw-search {
+            display: flex;
+            max-width: 400px;
+            width: 100%;
+            margin: 0 20px;
+        }
+        .mw-search input {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #a2a9b1;
+            border-right: none;
+            border-radius: 2px 0 0 2px;
+            font-size: 13px;
+            outline: none;
+        }
+        .mw-search input:focus {
+            border-color: #3366cc;
+            box-shadow: inset 0 0 0 1px #3366cc;
+        }
+        .mw-search button {
+            padding: 6px 14px;
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            border-radius: 0 2px 2px 0;
+            font-weight: bold;
+            color: #202122;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .mw-search button:hover {
+            background-color: #ffffff;
+        }
+
+        .mw-user-links {
+            font-size: 12px;
+            display: flex;
+            gap: 14px;
+            white-space: nowrap;
+        }
+
+        /* Layout Container */
+        .mw-page-container {
+            display: flex;
+            max-width: 1360px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: calc(100vh - 64px);
+            border-left: 1px solid #eaecf0;
+            border-right: 1px solid #eaecf0;
+        }
+
+        /* Left Sidebar (TOC & Navigation) */
+        .mw-sidebar {
+            width: 220px;
+            flex-shrink: 0;
+            padding: 20px 16px;
+            border-right: 1px solid #eaecf0;
+            background-color: #fbfbfb;
+            font-size: 12.5px;
+        }
+        .sidebar-section {
+            margin-bottom: 20px;
+        }
+        .sidebar-title {
+            font-weight: bold;
+            color: #54595d;
+            border-bottom: 1px solid #eaecf0;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+        .sidebar-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-list li {
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+        .sidebar-list ul {
+            list-style: none;
+            padding-left: 14px;
+            margin-top: 4px;
+        }
+
+        /* Main Content Area */
+        .mw-content-wrapper {
+            flex-grow: 1;
+            padding: 20px 32px 48px 32px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Page Tabs (Artikel, Pembicaraan, Baca, Sunting, Riwayat) */
+        .mw-tabs {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #a2a9b1;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+        .tab-group {
+            display: flex;
+            gap: 16px;
+        }
+        .tab-item {
+            padding: 6px 2px;
+            color: #3366cc;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+        .tab-item.active {
+            color: #202122;
+            font-weight: bold;
+            border-bottom: 2px solid #3366cc;
+        }
+
+        /* Article Title */
+        h1.firstHeading {
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-size: 28.8px;
+            font-weight: normal;
+            line-height: 1.3;
+            margin: 0 0 2px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #a2a9b1;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .lang-badge {
+            font-family: sans-serif;
+            font-size: 13px;
+            color: #3366cc;
+            cursor: pointer;
+        }
+        .siteSub {
+            font-size: 12px;
+            color: #54595d;
+            margin-bottom: 14px;
+        }
+
+        /* Hatnote (Disambiguation / Note) */
+        .hatnote {
+            font-style: italic;
+            padding-left: 22px;
+            margin-bottom: 14px;
+            color: #202122;
+            font-size: 13.5px;
+        }
+
+        /* Headings */
+        h2 {
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-size: 21px;
+            font-weight: normal;
+            border-bottom: 1px solid #a2a9b1;
+            margin: 24px 0 10px 0;
+            padding-bottom: 2px;
+            line-height: 1.3;
+        }
+        h3 {
+            font-family: sans-serif;
+            font-size: 16.5px;
+            font-weight: bold;
+            margin: 18px 0 6px 0;
+        }
+        .mw-editsection {
+            font-family: sans-serif;
+            font-size: 12px;
+            font-weight: normal;
+            margin-left: 8px;
+            color: #54595d;
+        }
+
+        /* Infobox (Right Box) */
+        .infobox {
+            float: right;
+            clear: right;
+            width: 300px;
+            margin: 0 0 16px 24px;
+            padding: 6px;
+            border: 1px solid #a2a9b1;
+            background-color: #f8f9fa;
+            font-size: 12.5px;
+            line-height: 1.45;
+        }
+        .infobox-title {
+            background-color: #cedff2;
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 6px;
+            margin-bottom: 6px;
+        }
+        .infobox-image {
+            text-align: center;
+            padding: 6px 0;
+        }
+        .infobox-image img {
+            width: 210px;
+            height: 240px;
+            object-fit: cover;
+            border: 1px solid #c8ccd1;
+            background: #eaecf0;
+        }
+        .infobox-caption {
+            font-size: 11.5px;
+            color: #202122;
+            margin-top: 4px;
+            padding: 0 8px;
+        }
+        .infobox-header {
+            background-color: #cedff2;
+            text-align: center;
+            font-weight: bold;
+            padding: 3px 6px;
+            margin-top: 4px;
+        }
+        .infobox table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .infobox th {
+            text-align: left;
+            vertical-align: top;
+            padding: 5px 6px;
+            width: 36%;
+            font-weight: bold;
+        }
+        .infobox td {
+            vertical-align: top;
+            padding: 5px 6px;
+        }
+
+        /* Inline Table of Contents (Mobile/Classic fallback) */
+        .toc-box {
+            display: inline-block;
+            border: 1px solid #a2a9b1;
+            background-color: #f8f9fa;
+            padding: 10px 16px;
+            margin: 10px 0 16px 0;
+            font-size: 13px;
+        }
+        .toc-title {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .toc-box ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        .toc-box ul ul {
+            padding-left: 18px;
+        }
+
+        /* Wikipedia Tables (Wikitable) */
+        table.wikitable {
+            border-collapse: collapse;
+            margin: 12px 0;
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            width: 100%;
+            font-size: 13px;
+        }
+        table.wikitable th, table.wikitable td {
+            border: 1px solid #a2a9b1;
+            padding: 6px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        table.wikitable th {
+            background-color: #eaecf0;
+            font-weight: bold;
+        }
+
+        /* Superscript Citations */
+        sup.reference {
+            font-size: 11px;
+            line-height: 1;
+        }
+
+        /* References Section */
+        .reflist {
+            font-size: 12.5px;
+            color: #202122;
+            padding-left: 20px;
+        }
+        .reflist li {
+            margin-bottom: 4px;
+        }
+
+        /* Categories Box at Bottom */
+        .catlinks {
+            border: 1px solid #a2a9b1;
+            background-color: #f8f9fa;
+            padding: 8px 12px;
+            margin-top: 28px;
+            font-size: 12.5px;
+        }
+        .catlinks ul {
+            display: inline;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .catlinks li {
+            display: inline;
+        }
+        .catlinks li:not(:last-child)::after {
+            content: " | ";
+            color: #a2a9b1;
+            margin: 0 4px;
+        }
+
+        /* Footer */
+        .mw-footer {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 20px 32px;
+            font-size: 12px;
+            color: #54595d;
+            border-top: 1px solid #a2a9b1;
+            background-color: #f6f6f6;
+        }
+
+        /* Print Button / PDF Mode */
+        @media print {
+            .mw-header, .mw-sidebar, .mw-tabs, .mw-editsection, .mw-search {
+                display: none !important;
+            }
+            .mw-page-container {
+                border: none;
+            }
+            body {
+                background: #fff;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .mw-sidebar {
+                display: none;
+            }
+            .infobox {
+                float: none;
+                width: 100%;
+                margin: 0 0 16px 0;
+            }
+            .mw-content-wrapper {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="mw-header">
+        <a href="#" class="mw-logo">
+            <div class="mw-logo-globe">W</div>
+            <div class="mw-logo-text">
+                <span class="mw-logo-title">WIKIPEDIA</span>
+                <span class="mw-logo-subtitle">Ensiklopedia Bebas</span>
+            </div>
+        </a>
+
+        <div class="mw-search">
+            <input type="text" id="wikiSearchInput" placeholder="Telusuri CV Budi Santoso..." onkeyup="searchInPage()">
+            <button onclick="searchInPage()">Cari</button>
+        </div>
+
+        <div class="mw-user-links">
+            <a href="mailto:budi.santoso@email.com">Hubungi</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="javascript:window.print()">Cetak PDF</a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="mw-page-container">
+        
+        <!-- Left Sidebar -->
+        <aside class="mw-sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Daftar isi</div>
+                <ul class="sidebar-list">
+                    <li><a href="#top"><b>(Awal)</b></a></li>
+                    <li><a href="#ringkasan">1 Ringkasan karier</a></li>
+                    <li>
+                        <a href="#pengalaman">2 Pengalaman kerja</a>
+                        <ul>
+                            <li><a href="#tech-nusantara">2.1 PT Teknologi Nusantara (2023–sekarang)</a></li>
+                            <li><a href="#fintech-maju">2.2 PT Fintech Maju Bersama (2020–2023)</a></li>
+                            <li><a href="#startup-kreatif">2.3 Studio Digital Kreatif (2018–2020)</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#pendidikan">3 Pendidikan dan sertifikasi</a></li>
+                    <li><a href="#keahlian">4 Keahlian teknis</a></li>
+                    <li><a href="#proyek">5 Proyek terkemuka</a></li>
+                    <li><a href="#penghargaan">6 Penghargaan</a></li>
+                    <li><a href="#referensi">7 Referensi & Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Perkakas</div>
+                <ul class="sidebar-list">
+                    <li><a href="javascript:window.print()">Versi cetak / Unduh CV</a></li>
+                    <li><a href="#referensi">Pranala luar</a></li>
+                    <li><a href="mailto:budi.santoso@email.com">Kirim surel langsung</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Article Body -->
+        <main class="mw-content-wrapper" id="top">
+            
+            <!-- Tabs -->
+            <div class="mw-tabs">
+                <div class="tab-group">
+                    <div class="tab-item active">Artikel</div>
+                    <div class="tab-item" onclick="alert('Halaman diskusi rekrutmen terbuka melalui email: budi.santoso@email.com')">Pembicaraan</div>
+                </div>
+                <div class="tab-group">
+                    <div class="tab-item active">Baca</div>
+                    <div class="tab-item" onclick="window.print()">Unduh PDF</div>
+                    <div class="tab-item" onclick="alert('Terakhir diperbarui: Desember 2026')">Lihat riwayat</div>
+                </div>
+            </div>
+
+            <!-- Page Title -->
+            <h1 class="firstHeading">
+                <span>Budi Santoso</span>
+                <span class="lang-badge" onclick="alert('Tersedia dalam Bahasa Indonesia & English')">文A 2 bahasa</span>
+            </h1>
+            <div class="siteSub">Dari Wikipedia bahasa Indonesia, ensiklopedia bebas (Curriculum Vitae Resmi)</div>
+
+            <!-- Hatnote -->
+            <div class="hatnote">
+                Artikel ini berisi riwayat hidup profesional, pengalaman kerja, pendidikan, dan portofolio karya dari <b>Budi Santoso</b>. Untuk keperluan rekrutmen, lihat bagian <a href="#referensi">Referensi & Kontak</a>.
+            </div>
+
+            <!-- Right Infobox -->
+            <aside class="infobox">
+                <div class="infobox-title">Budi Santoso, S.Kom.</div>
+                <div class="infobox-image">
+                    <!-- Ganti URL src di bawah ini dengan foto profilmu -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=450&fit=crop&crop=faces" alt="Foto Budi Santoso">
+                    <div class="infobox-caption">Budi Santoso pada konferensi teknologi di Jakarta, 2025</div>
+                </div>
+
+                <div class="infobox-header">Informasi Pribadi</div>
+                <table>
+                    <tr>
+                        <th>Domisili</th>
+                        <td>Jakarta Selatan, DKI Jakarta, Indonesia</td>
+                    </tr>
+                    <tr>
+                        <th>Kebangsaan</th>
+                        <td>Indonesia</td>
+                    </tr>
+                    <tr>
+                        <th>Almamater</th>
+                        <td><a href="#pendidikan">Universitas Indonesia</a> (S.Kom.)</td>
+                    </tr>
+                    <tr>
+                        <th>Pekerjaan</th>
+                        <td>Senior Full-Stack Engineer &amp; Tech Lead</td>
+                    </tr>
+                    <tr>
+                        <th>Tahun aktif</th>
+                        <td>2018–sekarang (8 tahun)</td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td><span style="color:#14866d; font-weight:bold;">● Terbuka untuk peluang baru</span></td>
+                    </tr>
+                </table>
+
+                <div class="infobox-header">Karier &amp; Kontak</div>
+                <table>
+                    <tr>
+                        <th>Perusahaan</th>
+                        <td>PT Teknologi Nusantara Tbk</td>
+                    </tr>
+                    <tr>
+                        <th>Spesialisasi</th>
+                        <td>Arsitektur Web, Cloud Computing, React, Node.js, Go</td>
+                    </tr>
+                    <tr>
+                        <th>Surel</th>
+                        <td><a href="mailto:budi.santoso@email.com">budi.santoso@email.com</a></td>
+                    </tr>
+                    <tr>
+                        <th>Situs web</th>
+                        <td><a href="#">budisantoso.dev</a></td>
+                    </tr>
+                </table>
+            </aside>
+
+            <!-- Lead Paragraph -->
+            <p>
+                <b>Budi Santoso</b> (lahir di Bandung, 14 Agustus 1996) adalah seorang insinyur perangkat lunak (<i>software engineer</i>) dan pemimpin teknis asal Indonesia.<sup class="reference"><a href="#ref1">[1]</a></sup> Dengan pengalaman lebih dari delapan tahun di industri teknologi finansial (<i>fintech</i>) dan <i>e-commerce</i>, ia dikenal atas kontribusinya dalam merancang sistem terdistribusi berskala besar yang melayani lebih dari 5 juta pengguna aktif bulanan.<sup class="reference"><a href="#ref2">[2]</a></sup>
+            </p>
+            <p>
+                Saat ini, Budi menjabat sebagai <b>Senior Full-Stack Engineer &amp; Tech Lead</b> di <a href="#tech-nusantara">PT Teknologi Nusantara</a>, di mana ia memimpin tim beranggotakan 12 insinyur dalam mengembangkan infrastruktur pembayaran inti serta optimasi performa antarmuka web modern.
+            </p>
+
+            <!-- Inline TOC -->
+            <div class="toc-box">
+                <div class="toc-title">Daftar isi</div>
+                <ul>
+                    <li><a href="#ringkasan">1 Ringkasan karier</a></li>
+                    <li><a href="#pengalaman">2 Pengalaman kerja</a>
+                        <ul>
+                            <li><a href="#tech-nusantara">2.1 PT Teknologi Nusantara (2023–sekarang)</a></li>
+                            <li><a href="#fintech-maju">2.2 PT Fintech Maju Bersama (2020–2023)</a></li>
+                            <li><a href="#startup-kreatif">2.3 Studio Digital Kreatif (2018–2020)</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#pendidikan">3 Pendidikan dan sertifikasi</a></li>
+                    <li><a href="#keahlian">4 Keahlian teknis</a></li>
+                    <li><a href="#proyek">5 Proyek terkemuka</a></li>
+                    <li><a href="#penghargaan">6 Penghargaan</a></li>
+                    <li><a href="#referensi">7 Referensi &amp; Kontak</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Ringkasan Karier -->
+            <h2 id="ringkasan">Ringkasan karier <span class="mw-editsection">[<a href="#top">sunting</a>]</span></h2>
+            <p>
+                Budi memulai karier profesionalnya pada tahun 2018 setelah menyelesaikan studi sarjana Ilmu Komputer. Fokus utamanya terletak pada jembatan antara pengalaman pengguna (<i>frontend engineering</i>) yang responsif dengan arsitektur layanan mikro (<i>microservices</i>) yang tangguh di sisi server. Sepanjang kariernya, ia berhasil memangkas latensi sistem hingga 45% pada platform transaksi bervolume tinggi dan menginisiasi standar dokumentasi serta pengujian otomatis di tiga perusahaan berbeda.
+            </p>
+
+            <!-- Section 2: Pengalaman Kerja -->
+            <h2 id="pengalaman">Pengalaman kerja <span class="mw-editsection">[<a href="#top">sunting</a>]</span></h2>
+
+            <h3 id="tech-nusantara">PT Teknologi Nusantara (2023–sekarang)</h3>
+            <p><b>Posisi:</b> Senior Full-Stack Engineer &amp; Tech Lead — <i>Jakarta, Indonesia</i></p>
+            <ul>
+                <li>Memimpin tim lintas fungsi (12 insinyur frontend, backend, dan QA) dalam merancang ulang arsitektur <i>dashboard</i> merchant menggunakan <b>Next.js</b>, <b>TypeScript</b>, dan <b>Go</b>.</li>
+                <li>Meningkatkan skor <i>Core Web Vitals</i> dari 58 menjadi 96, yang berkontribusi pada kenaikan tingkat konversi transaksi merchant sebesar 18%.</li>
+                <li>Merancang sistem antrean pesan (<i>event-driven architecture</i>) menggunakan Apache Kafka untuk memproses lebih dari 1.200 transaksi per detik dengan tingkat ketersediaan (<i>uptime</i>) 99,98%.</li>
+                <li>Melakukan mentoring teknis mingguan dan menyusun panduan standar kode (<i>engineering playbook</i>) bagi seluruh divisi produk.</li>
+            </ul>
+
+            <h3 id="fintech-maju">PT Fintech Maju Bersama (2020–2023)</h3>
+            <p><b>Posisi:</b> Software Engineer (Full-Stack) — <i>Jakarta, Indonesia</i></p>
+            <ul>
+                <li>Mengembangkan modul verifikasi identitas digital (e-KYC) yang terintegrasi dengan layanan biometrik, mempercepat waktu pendaftaran pengguna baru dari 15 menit menjadi di bawah 2 menit.</li>
+                <li>Membangun pustaka komponen UI internal (<i>Design System</i>) berbasis React yang digunakan oleh 6 tim produk berbeda untuk menjaga konsistensi antarmuka.</li>
+                <li>Mengoptimalkan kueri database PostgreSQL dan implementasi caching Redis sehingga menurunkan beban CPU server sebesar 35% pada jam sibuk.</li>
+            </ul>
+
+            <h3 id="startup-kreatif">Studio Digital Kreatif (2018–2020)</h3>
+            <p><b>Posisi:</b> Junior Web Developer — <i>Bandung, Indonesia</i></p>
+            <ul>
+                <li>Membangun lebih dari 15 aplikasi web klien dari sektor ritel, pendidikan, dan logistik menggunakan Node.js, Vue.js, dan MySQL.</li>
+                <li>Mengimplementasikan pipeline CI/CD berbasis Docker dan GitHub Actions untuk mempercepat proses rilis aplikasi ke lingkungan produksi.</li>
+            </ul>
+
+            <!-- Section 3: Pendidikan -->
+            <h2 id="pendidikan">Pendidikan dan sertifikasi <span class="mw-editsection">[<a href="#top">sunting</a>]</span></h2>
+            <table class="wikitable">
+                <thead>
+                    <tr>
+                        <th>Tahun</th>
+                        <th>Institusi / Penerbit</th>
+                        <th>Gelar / Sertifikasi</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2014–2018</td>
+                        <td><b>Universitas Indonesia</b></td>
+                        <td>Sarjana Ilmu Komputer (S.Kom.)</td>
+                        <td>IPK 3,82 / 4,00 (<i>Cum Laude</i>). Asisten Dosen Struktur Data &amp; Algoritma.</td>
+                    </tr>
+                    <tr>
+                        <td>2024</td>
+                        <td><b>Amazon Web Services (AWS)</b></td>
+                        <td>AWS Certified Solutions Architect – Associate</td>
+                        <td>ID Kredensial: AWS-CSA-889210</td>
+                    </tr>
+                    <tr>
+                        <td>2022</td>
+                        <td><b>Cloud Native Computing Foundation</b></td>
+                        <td>Certified Kubernetes Application Developer (CKAD)</td>
+                        <td>ID Kredensial: LF-CKAD-44109</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Section 4: Keahlian Teknis -->
+            <h2 id="keahlian">Keahlian teknis <span class="mw-editsection">[<a href="#top">sunting</a>]</span></h2>
+            <table class="wikitable">
+                <tbody>
+                    <tr>
+                        <th style="width: 25%;">Bahasa Pemrograman</th>
+                        <td>TypeScript, JavaScript (ES6+), Go (Golang), Python, SQL, HTML5, CSS3</td>
+                    </tr>
+                    <tr>
+                        <th>Frontend</th>
+                        <td>React, Next.js, Vue.js, Tailwind CSS, Redux, GraphQL, Web Performance Optimization</td>
+                    </tr>
+                    <tr>
+                        <th>Backend &amp; API</th>
+                        <td>Node.js (Express/NestJS), Go Fiber, RESTful API, gRPC, Microservices, WebSockets</td>
+                    </tr>
+                    <tr>
+                        <th>Database &amp; Storage</th>
+                        <td>PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch</td>
+                    </tr>
+                    <tr>
+                        <th>DevOps &amp; Cloud</th>
+                        <td>Docker, Kubernetes, AWS (EC2, S3, RDS, Lambda), CI/CD (GitHub Actions), Terraform</td>
+                    </tr>
+                    <tr>
+                        <th>Bahasa</th>
+                        <td>Bahasa Indonesia (Penutur asli), Bahasa Inggris (Profesional — TOEFL iBT 104)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Section 5: Proyek Terkemuka -->
+            <h2 id="proyek">Proyek terkemuka <span class="mw-editsection">[<a href="#top">sunting</a>]</span></h2>
+            <ul>
+                <li><b>NusantaraPay Gateway (2024)</b> – Arsitek utama sistem gerbang pembayaran multi-kanal yang mendukung QRIS, Virtual Account, dan kartu kredit dengan rekonsiliasi otomatis secara <i>real-time</i>.<sup class="reference"><a href="#ref3">[3]</a></sup></li>
+                <li><b>IndoUI Open Design System (2023)</b> – Proyek sumber terbuka (<i>open-source</i>) berisi 40+ komponen React yang memenuhi standar aksesibilitas WCAG 2.1, telah diunduh lebih dari 25.000 kali di npm.</li>
+                <li><b>KawalLogistik Tracker (2021)</b> – Sistem pelacakan armada pengiriman berbasis WebSocket dan peta interaktif untuk 300+ kendaraan operasional di Pulau Jawa.</li>
+            </ul>
+
+            <!-- Section 6: Penghargaan -->
+            <h2 id="penghargaan">Penghargaan <span class="mw-editsection">[<a href="#top">sunting</a>]</span></h2>
+            <ul>
+                <li><b>2024</b> – <i>Engineering Excellence Award</i>, PT Teknologi Nusantara (Kategori Inovasi Infrastruktur).</li>
+                <li><b>2021</b> – Juara 1 <i>National Fintech Hackathon</i>, diselenggarakan oleh Asosiasi Fintech Indonesia.</li>
+                <li><b>2017</b> – Finalis Nasional <i>GEMASTIK</i> (Pagelaran Mahasiswa Nasional Bidang Teknologi Informasi dan Komunikasi).</li>
+            </ul>
+
+            <!-- Section 7: Referensi & Kontak -->
+            <h2 id="referensi">Referensi &amp; Kontak <span class="mw-editsection">[<a href="#top">sunting</a>]</span></h2>
+            <ol class="reflist">
+                <li id="ref1">Profil Profesional &amp; Portofolio Daring: <a href="https://budisantoso.dev" target="_blank">https://budisantoso.dev</a></li>
+                <li id="ref2">Laporan Tahunan Teknologi PT Teknologi Nusantara (2025). "Transformasi Infrastruktur Digital Skala Nasional".</li>
+                <li id="ref3">Repositori Kode Sumber Terbuka: <a href="https://github.com" target="_blank">github.com/budisantoso</a> — LinkedIn: <a href="https://linkedin.com" target="_blank">linkedin.com/in/budisantoso</a></li>
+                <li id="ref4">Kontak langsung untuk wawancara dan kolaborasi: <b>budi.santoso@email.com</b> | +62 812-3456-7890</li>
+            </ol>
+
+            <!-- Wikipedia Category Box -->
+            <div class="catlinks">
+                <a href="#">Kategori</a>:
+                <ul>
+                    <li><a href="#">Insinyur perangkat lunak Indonesia</a></li>
+                    <li><a href="#">Alumni Universitas Indonesia</a></li>
+                    <li><a href="#">Pengembang web Full-Stack</a></li>
+                    <li><a href="#">Kelahiran 1996</a></li>
+                    <li><a href="#">Kandidat siap direkrut 2026</a></li>
+                </ul>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mw-footer">
+        <p>Halaman ini terakhir diubah pada 2 Desember 2026, pukul 01.07 WIB.</p>
+        <p>Teks Curriculum Vitae tersedia di bawah Lisensi Kreatif Commons Atribusi-BerbagiSerupa; ketentuan tambahan mungkin berlaku. Dibuat dengan gaya ensiklopedia Wikipedia.</p>
+    </footer>
+
+    <!-- Simple Search Highlight Script -->
+    <script>
+        function searchInPage() {
+            const query = document.getElementById('wikiSearchInput').value.toLowerCase();
+            const sections = document.querySelectorAll('main p, main li, main td');
+            
+            sections.forEach(el => {
+                if (query.length > 2 && el.textContent.toLowerCase().includes(query)) {
+                    el.style.backgroundColor = '#fff3cd';
+                } else {
+                    el.style.backgroundColor = 'transparent';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
